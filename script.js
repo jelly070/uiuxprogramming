@@ -624,7 +624,7 @@ function renderPlans() {
             : "아직 저장한 계획이 없어요.";
         emptyDescription.textContent = filtered
             ? "다른 상태를 계획해 보세요."
-            : "첫 발표 훈련 계획을 만들면 이곳에서 다시 볼 수 있습니다.";
+            : "첫 기억력 훈련 계획을 만들면 이곳에서 다시 볼 수 있습니다.";
         emptyAction.hidden = false;
         emptyAction.textContent = filtered ? "전체 보기" : "계획 만들러 가기";
         emptyAction.href = filtered ? "#archive":"#planner";
