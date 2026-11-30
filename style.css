@@ -1252,15 +1252,22 @@ button:disabled {
 }
 
 .plan-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
     min-width: 0;
-    padding: 23px;
+    min-height: 248px;
+    padding: 22px;
     border: 1px solid var(--line);
-    border-radius: 17px;
+    border-top: 3px soild var(--green);
+    border-radius: 14px;
     background: var(--surface);
+    box-shadow: var(--shadow);
 }
 
 .plan-card.is-cancelled {
-    opacity: .72;
+    border-top-color: var(--muted);
+    background-color: var(--surface-soft);
 }
 
 .plan-card-top {
@@ -1269,20 +1276,47 @@ button:disabled {
     gap: 12px;
     align-items: center;
     margin-bottom: 15px;
+    padding-right: 44px;
+}
+
+.plan-card-icon{
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background-color: var(--light-green);
+    color: var(--green);
 }
 
 .plan-state {
-    padding: 4px 9px;
-    border-radius: 6px;
-    color: var(--green);
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    color: var(--ink);
     background: var(--light-green);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
 }
 
 .is-cancelled .plan-state {
     color: var(--muted);
     background: var(--surface-soft);
+}
+
+body.dark .plan-state {
+    color: #A8D8B8;
+    background: #294332;
+}
+
+body.dark .is-cancelled .plan-state {
+    color: #E1F0E5;
+    background: #395343;
 }
 
 .plan-date {
@@ -1305,6 +1339,7 @@ button:disabled {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    margin-top: auto;
 }
 
 .plan-actions .button {
@@ -1400,6 +1435,9 @@ body.dark {
     --green: #8cc6a1;
     --green-hover: #6fae87;
     --light-green: #EAF4EC;
+    --light-mint: #789C83;
+    --dark-green: #10261B;
+    --mint: #A8D8B8;
     --danger: #ff9baa;
     --success: #8CB5FF;
     --success-bg: #203657;
@@ -1565,6 +1603,12 @@ body.dark .dialog-status {
         align-items: flex-start;
         flex-direction: column;
         gap: 9px;
+    }
+}
+
+@media(max-width: 700px){
+    .plan-list{
+        grid-template-columns: 1fr;
     }
 }
 
