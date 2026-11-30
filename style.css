@@ -612,15 +612,18 @@ button:active{
 
 /* 기억력 훈련 계획 만들기 */
 :root {
-    --page: #FCFDFB;
+    --page: #F7f8fb;
     --surface: #ffffff;
     --surface-soft: #F4F8F5;
-    --ink: #292a31;
+    --ink: #292A31;
     --muted: #4F6255;
     --line: #C9E2D0;
-    --green: #3F795B;
+    --green: #308358;
     --green-hover: #305E46;
-    --light-green: #EAF4EC;
+    --light-green: #daf7e0;
+    --light-blue: #8CB5FF;
+    --dark-green: #193D2B;
+    --mint: #A8D8B8;
     --danger: #b43147;
     --success: #356AC3;
     --success-bg: #EAF2FF;
@@ -711,6 +714,11 @@ button:disabled {
 
 .button-primary:hover {
     background: var(--green-hover);
+}
+
+.button:focus-visible{
+    outline: 3px solid var(--light-blue);
+    outline-offset: 3px;
 }
 
 .button-secondary {
@@ -984,12 +992,12 @@ button:disabled {
 
 .choice-card input:checked + span {
     border-color: var(--green);
-    background: #F4F8F5;
+    background: var(--surface-soft);
     box-shadow: inset 0 0 0 1px var(--green);
 }
 
 .choice-card input:focus-visible + span {
-    outline: 3px solid #A8C9B2;
+    outline: 3px solid var(--light-blue);
     outline-offset: 3px;
 }
 
@@ -1303,7 +1311,7 @@ button:disabled {
 }
 
 .plan-actions .button {
-    min-height: 41px;
+    min-height: 48px;
     padding: 7px 13px;
     font-size: 13px;
 }
