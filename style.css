@@ -338,7 +338,7 @@ button:hover{
 
 button:focus,
 input:focus{
-    outline : 3px solid #A8C9B2;
+    outline : 3px solid #308358;
     outline-offset : 2px;
 }
 
@@ -714,7 +714,7 @@ button:disabled {
 }
 
 .button:focus-visible{
-    outline: 3px solid var(--light-mint);
+    outline: 3px solid var(--green);
     outline-offset: 3px;
 }
 
@@ -994,7 +994,7 @@ button:disabled {
 }
 
 .choice-card input:focus-visible + span {
-    outline: 3px solid var(--light-mint);
+    outline: 3px solid var(--green);
     outline-offset: 3px;
 }
 
