@@ -751,6 +751,26 @@ button:disabled {
     box-shadow: var(--shadow);
 }
 
+.draft-notice{
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    width: min(750px, calc(100% - 32px));
+    margin: 20px auto 0;
+    padding: 14px 18px;
+    border: 1px solid var(--green);
+    border-radius: 12px;
+    background: var(--surface-soft);
+}
+
+.draft-notice p{margin: 0;}
+
+.draft-notice:has(p:empty){
+    margin-top: 0;
+    padding: 0;
+    border: 0;
+}
+
 /* 진행 단계 표시 */
 .progress {
     display: grid;
@@ -818,6 +838,11 @@ button:disabled {
 .flow-step h3 {
     margin-bottom: 7px;
     font-size: clamp(24px, 3vw, 30px);
+}
+
+.flow-step h3:focus {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
 }
 
 .step-kicker {
@@ -1565,6 +1590,10 @@ body.dark .plan-meta,
 body.dark .dialog-status {
     color: var(--muted);
 }
+
+@media(max-width: 900px){
+    .draft-notice{flex-wrap: wrap;}}
+
 
 /* 반응형 */
 @media (max-width: 800px) {
