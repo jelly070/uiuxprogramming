@@ -202,11 +202,11 @@
 ### 테스트 화면
 - 촬영 및 공개 동의 O
 
-[테스트 화면 1](assets/images/test1.png)
-[테스트 화면 2](assets/images/test2.png)
-[테스트 화면 3](assets/images/test3.png)
-[테스트 화면 4](assets/images/test4.png)
-[테스트 화면 5](assets/images/test5.png)
+[테스트 화면 1](\assets\images\test\test1.png)
+[테스트 화면 2](\assets\images\test\test2.png)
+[테스트 화면 3](\assets\images\test\test3.png)
+[테스트 화면 4](\assets\images\test\test4.png)
+[테스트 화면 5](\assets\images\test\test5.png)
 
 ## 14주차
 ### 14주차 사용성 개선
