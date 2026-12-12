@@ -19,7 +19,7 @@
 
 body{
     color : var(--ink);
-    font-family : 'Noto Sans KR', sans-serif;
+    font-family : 'IBM Plex Sans KR', sans-serif;
     font-size : 18px;
     line-height : 1.6;
     margin : 0;
@@ -291,23 +291,7 @@ p{
     transform: translateY(-160%);
 }
 
-.skip-link:focus-visible{
-    transform: translateY(0);
-}
-
-.subscribe-card{
-    background-color : var(--surface-soft);
-    padding : 24px;
-    border : 1px solid var(--line);
-    border-radius : 12px;
-    margin-top : 32px;
-}
-
-#subscribe-form {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
+.skip-link:focus-visible{ transform: translateY(0); }
 
 input{
     flex : 1;
@@ -377,126 +361,9 @@ button:active{ transform : translateY(1px); }
     background-color : var(--surface-soft);
 }
 
-#subscribeMessage{
-    margin-top : 16px;
-    color : var(--ink);
-}
+html { scroll-behavior: smooth; }
 
-#subscribeMessage.is-success{
-    background-color : var(--success-bg);
-    padding : 12px;
-    border-radius : 10px;
-    font-weight : 700;
-}
-
-#subscribeButton:disabled{
-    color : #fff;
-    background-color : var(--light-mint);
-}
-
-/* 중간고사 - 기억력 미니 퀴즈 전체 영역 */
-.quiz-card {
-    margin-top : 32px;
-    padding : 24px;
-    border : 1px solid var(--line);
-    border-radius : 24px;
-    background-color : var(--surface);
-}
-
-.quiz-progress {
-    display : flex;
-    justify-content : space-between;
-    align-items : center;
-    gap : 12px;
-    margin-top : 24px;
-    margin-bottom : 24px;
-    padding : 12px 20px;
-    border : 1px solid var(--line);
-    border-radius : 12px;
-    background-color : var(--surface-soft);
-}
-
-.quiz-progress p {
-    color : var(--green);
-    font-weight : 800;
-}
-
-.quiz-progress span {
-    color : var(--muted);
-    font-weight : 700;
-}
-
-.quiz-images {
-    display : grid;
-    grid-template-columns : repeat(3, 1fr);
-    gap : 16px;
-    margin-top : 24px;
-}
-
-.quiz-images img {
-    width : 100%;
-    margin : 0;
-    border : 1px solid var(--line);
-    border-radius : 12px;
-    background-color : var(--surface-soft);
-}
-
-.quiz-tip {
-    margin-top : 24px;
-    font-weight : 700;
-}
-
-.quiz-options {
-    display : flex;
-    flex-direction : column;
-    gap: 12px ;
-    padding: 20px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-}
-
-.quiz-options legend {
-    font-weight: 700;
-}
-
-.quiz-options label input[type="radio"] {
-    width: 20px;
-    margin: 12px;
-    accent-color: var(--green);
-}
-
-.quiz-step .error-message {
-    min-height: 24px;
-    color: var(--danger);
-    font-weight: 700;
-}
-
-.quiz-actions {
-    display: flex;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.quiz-result-box {
-    padding: 20px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background-color: var(--surface-soft);
-    margin-bottom: 20px;
-}
-
-#quiz-result-title {
-    color: var(--green);
-    font-weight: 800;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-[hidden] {
-    display: none !important;
-}
+[hidden] { display: none !important; }
 
 button:disabled {
     cursor: not-allowed;
@@ -1275,13 +1142,7 @@ body.dark nav a {
 
 body.dark nav a:hover { color: var(--green); }
 
-body.dark .panel,
-body.dark .subscribe-card,
-body.dark .quiz-progress,
-body.dark .quiz-result-box,
-body.dark .quiz-options {
-    background-color: var(--surface);
-}
+body.dark .panel { background-color: var(--surface); }
 
 body.dark .tab { color: var(--ink); }
 
@@ -1290,16 +1151,11 @@ body.dark .tab.is-active {
     color: var(--green);
 }
 
-body.dark input[type="email"],
 body.dark input[type="text"] {
     background-color: var(--surface);
     border-color: var(--line);
     color: var(--ink);
 }
-
-body.dark .quiz-progress span { color: var(--ink); }
-
-body.dark #subscribeMessage.is-success { background-color: var(--surface-soft); }
 
 body.dark .planner-card,
 body.dark .plan-card,
@@ -1471,10 +1327,6 @@ body.dark .dialog-status {
         gap : 8px;
     }
     nav a{ padding : 8px 0; }
-    #subscribe-form {
-        flex-direction: column;
-        align-items: stretch;
-    }
     input, 
     button{ width : 100%; }
     button{ min-height : 48px; }
@@ -1483,10 +1335,6 @@ body.dark .dialog-status {
         align-items : stretch;
     }
     .tab{ text-align : left; }
-    .quiz-card { padding: 20px; }
-    .quiz-images { gap: 8px; }
-    .quiz-actions { flex-direction: column-reverse; }
-    .quiz-options input[type="radio"] { width: auto; }
 }
 
 @media(max-width: 700px){ .plan-list{ grid-template-columns: 1fr; }}
