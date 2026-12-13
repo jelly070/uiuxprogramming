@@ -91,7 +91,6 @@ nav a{
     white-space: normal;
 }
 
-.brand .brand-line { display: inline; }
 .brand br { display: none; }
 .sidebar-cta {display: none;}
 
@@ -114,9 +113,7 @@ nav a{
     white-space: nowrap;
 }
 
-.main-nav a:hover{
-    color: var(--green)
-}
+.main-nav a:hover{ color: var(--green);}
 
 .main-nav a.is-current{
     color: var(--green);
@@ -155,8 +152,6 @@ nav a{
     color: var(--green);
     background: var(--surface);
 }
-
-
 
 /* 제목 디자인 */
 .hero {
@@ -307,13 +302,9 @@ button{
 }
 
 input,
-button{
-    font : inherit;
-}
+button{ font : inherit; }
 
-button:hover{
-    background-color : var(--green-hover);
-}
+button:hover{ background-color : var(--green-hover); }
 
 button:focus,
 input:focus{
@@ -353,7 +344,6 @@ button:active{ transform : translateY(1px); }
     background-color : var(--surface);
     border-color : var(--green);
     border-bottom : 4px solid currentColor;
-    font-weight : 700;
 }
 
 .panel{
@@ -577,9 +567,7 @@ button:disabled {
 }
 
 /* 입력 필드 */
-.field {
-    margin-bottom: 23px;
-}
+.field { margin-bottom: 23px; }
 
 .field > label,
 .qna-options legend {
@@ -598,7 +586,6 @@ button:disabled {
 }
 
 .required { color: var(--green); }
-
 .optional { color: var(--muted); }
 
 .field input[type="text"],
@@ -637,9 +624,7 @@ button:disabled {
 }
 
 .field input::placeholder,
-#goal-list input::placeholder {
-    color: #8993a8;
-}
+#goal-list input::placeholder { color: #8993a8; }
 
 .field-help {
     margin: 5px 0 0;
@@ -942,7 +927,7 @@ button:disabled {
 
 .plan-card.is-cancelled {
     border-top-color: var(--muted);
-    background-color: var(--surface-soft);
+    background-color: #f1f8f3;
 }
 
 .plan-card-top {
@@ -1245,14 +1230,10 @@ body.dark {
 
 body.dark h1,
 body.dark h2,
-body.dark h3 {
-    color: var(--ink);
-}
+body.dark h3 { color: var(--ink); }
 
 body.dark footer,
-body.dark nav a {
-    color: var(--muted);
-}
+body.dark nav a { color: var(--muted); }
 
 body.dark .main-nav a:hover {
     background: var(--surface-soft);
@@ -1293,6 +1274,11 @@ body.dark .plan-dialog {
     border-color: var(--line);
 }
 
+body.dark .plan-card.is-cancelled {
+    background-color: var(--surface-soft);
+    border-top-color: var(--muted);
+}
+
 body.dark .progress-item.is-current { background-color: var(--surface-soft); }
 
 body.dark .progress-item.is-current span,
@@ -1303,13 +1289,9 @@ body.dark .progress-item.is-done span {
 
 body.dark .summary-list dd,
 body.dark .check-row strong,
-body.dark .inline-options label {
-    color: var(--ink);
-}
+body.dark .inline-options label { color: var(--ink); }
 
-body.dark .qna-options {
-    background-color: var(--surface-soft);
-}
+body.dark .qna-options { background-color: var(--surface-soft); }
 
 body.dark .button-primary {
     background-color: var(--green);

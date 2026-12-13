@@ -262,8 +262,11 @@ function addGoalInput() {
     input.name = "goal";
     input.type = "text";
     input.maxLength = 60;
-    input.placeholder = `${count + 1}번째 학습 목표`;
-    input.setAttribute("aria-label", `${count + 1}번째 학습 목표`);
+
+    const goalName = count === 3 ? "네 번째" : "다섯 번째";
+
+    input.placeholder = `${goalName} 학습 목표`;
+    input.setAttribute("aria-label", `${goalName} 학습 목표`);
 
     goalList.append(input);
     addGoalButton.disabled = count + 1 >= 5;
@@ -1022,6 +1025,13 @@ timerReset.addEventListener("click", () => {
 const themeButton = document.querySelector("#theme-button");
 
 if (themeButton) {
+    const savedTheme = localStorage.getItem("theme");
+    const isDark = savedTheme === "dark";
+
+    document.body.classList.toggle("dark", isDark);
+    themeButton.textContent = isDark ? "라이트 모드" : "다크 모드";
+    themeButton.setAttribute("aria-pressed", String(isDark));
+
     themeButton.addEventListener("click", () => {
         const dark = document.body.classList.toggle("dark");
 
@@ -1029,6 +1039,8 @@ if (themeButton) {
             dark ? "라이트 모드" : "다크 모드";
 
         themeButton.setAttribute("aria-pressed", String(dark));
+
+        localStorage.setItem("theme", dark ? "dark" : "light");
     });
 }
 
