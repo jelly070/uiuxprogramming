@@ -31,7 +31,7 @@ function handleTabClick(event){
 tabs.forEach(function (tab) { tab.addEventListener("click", handleTabClick); });
 
 
-// 기억력 훈련 계획 만들기
+// 학습 계획 만들기
 const storageKey = "memoryup-training-plans-v1";
 const form = document.querySelector("#plan-form");
 const steps = [...document.querySelectorAll(".flow-step")];
@@ -41,8 +41,10 @@ const titleError = document.querySelector("#title-error");
 const titleField = document.querySelector("#title-field");
 const titleHelp = document.querySelector("#title-help");
 const titleCount = document.querySelector("#title-count");
-const nicknameInput = document.querySelector("#nickname");
-const nicknameCount = document.querySelector("#nickname-count");
+const subjectInput = document.querySelector("#subject");
+const subjectCount = document.querySelector("#subject-count");
+const goalList = document.querySelector("#goal-list");
+const addGoalButton = document.querySelector("#add-goal");
 const timeOption = document.querySelector("#time-option");
 const timeOptions = document.querySelector("#time-options");
 const timeInputs = document.querySelectorAll('input[name="training-time"]');
@@ -76,16 +78,15 @@ function readPlans() {
             .map((plan) => ({
                 id: plan.id,
                 title: plan.title.slice(0, 60),
-                nickname: typeof plan.nickname === "string"
-                    ? plan.nickname.slice(0, 10) : "",
-                difficulty: ["easy", "normal", "hard"].includes(plan.difficulty)
-                    ? plan.difficulty : "normal",
+                subject: typeof plan.subject === "string"
+                    ? plan.subject.slice(0, 20) : "",
+                goals: Array.isArray(plan.goals)
+                    ? plan.goals : [],
+                completedGoals: Array.isArray(plan.completedGoals)
+                    ? plan.completedGoals : [],
                 timeIncluded: plan.timeIncluded === true,
-                trainingTime: ["5", "10", "15"].includes(plan.trainingTime)
-                    ? plan.trainingTime : "10",
-                cancelled: plan.cancelled === true,
-                createdAt: typeof plan.createdAt === "string"
-                    ? plan.createdAt : ""
+                trainingTime: ["10", "20", "30", "5", "15"].includes(plan.trainingTime)
+                    ? plan.trainingTime : "20",
             }));
     } catch {
         return [];
@@ -151,19 +152,19 @@ function updateTitleExperience(){
     : "2자 이상 60자 이하로 입력해 주세요."
 }
 
-// 훈련 제목 입력
+// 학습 제목 입력
 function validateTitle() {
     const title = titleInput.value.trim();
     if (!title) {
         titleError.textContent =
-            "훈련 제목을 입력해 주세요.";
+            "학습 제목을 입력해 주세요.";
         titleInput.setAttribute("aria-invalid", "true");
         updateTitleExperience();
         titleInput.focus();
         return false;
     }
     if (title.length < 2) {
-        titleError.textContent ="훈련 제목은 최소 2자 이상이어야 합니다.";
+        titleError.textContent ="학습 제목은 최소 2자 이상이어야 합니다.";
         titleInput.setAttribute("aria-invalid", "true");
         updateTitleExperience();
         titleInput.focus();
@@ -179,10 +180,10 @@ function validateTitle() {
 function getFormValues() {
     return {
         title: titleInput.value.trim(),
-        nickname: nicknameInput.value.trim(),
-        difficulty: form.querySelector(
-            'input[name="difficulty"]:checked'
-        ).value,
+        subject: subjectInput.value.trim(),
+        goals: [...goalList.querySelectorAll("input")]
+            .map((input) => input.value.trim())
+            .filter((goal) => goal !== ""),
         timeIncluded: timeOption.checked,
         trainingTime: form.querySelector(
             'input[name="training-time"]:checked'
@@ -197,12 +198,20 @@ const draftDiscard = document.querySelector("#draft-discard");
 function getDraftValues() {
     return{
         ...getFormValues(),
+        goals: [...goalList.querySelectorAll("input")]
+            .map((input) => input.value),
         step: currentStep
     };
 }
 
 function hasDraftInput(draft){
-    return Boolean(draft.title || draft.nickname || draft.difficulty !== "normal" || draft.timeIncluded || draft.step > 1);
+    return Boolean(
+        draft.title ||
+        draft.subject ||
+        draft.goals.some((goal) => goal.trim() !== "") ||
+        draft.timeIncluded ||
+        draft.step > 1
+    );
 }
 
 function saveDraft() {
@@ -237,31 +246,65 @@ function readDraft() {
     }
 }
 
+// 학습 목표 입력란 추가
+function addGoalInput() {
+    const count = goalList.querySelectorAll("input").length;
+
+    if (count >= 5) return;
+
+    const input = document.createElement("input");
+
+    input.id = `goal-${count + 1}`;
+    input.name = "goal";
+    input.type = "text";
+    input.maxLength = 60;
+    input.placeholder = `${count + 1}번째 학습 목표`;
+    input.setAttribute("aria-label", `${count + 1}번째 학습 목표`);
+
+    goalList.append(input);
+    addGoalButton.disabled = count + 1 >= 5;
+}
+
+addGoalButton.addEventListener("click", () => {
+    addGoalInput();
+    saveDraft();
+});
+
 function restoreDraft(){
     const draft = readDraft();
     if(!draft) return;
 
     titleInput.value = draft.title.slice(0, 60);
-    nicknameInput.value = String(draft.nickname || "").slice(0, 10);
+    subjectInput.value = String(draft.subject || "").slice(0, 20);
     updateTitleExperience();
-    nicknameCount.textContent = nicknameInput.value.length + " / 10자";
+    subjectCount.textContent = subjectInput.value.length + " / 20자";
 
-    const duration = ["5", "10", "15"]
+    // 학습 목표 복구
+    const goals = Array.isArray(draft.goals)
+        ? draft.goals.slice(0, 5) : [];
+    while(goalList.querySelectorAll("input").length < goals.length){
+        addGoalInput();
+    }
+    goalList.querySelectorAll("input").forEach((input, index) => {
+        input.value = String(goals[index] || "").slice(0, 60);
+    });
+
+    const duration = ["10", "20", "30"]
         .includes(draft.trainingTime)
-        ? draft.trainingTime : "10";
+        ? draft.trainingTime : "20";
+
     form.elements.namedItem("training-time").value = duration;
     timeOption.checked = draft.timeIncluded === true;
-    const difficulty = ["easy", "normal", "hard"]
-        .includes(draft.difficulty)
-        ? draft.difficulty : "normal";
-    form.elements.namedItem("difficulty").value = difficulty;
+
     syncTimeOptions();
 
-    const validStep = Number.isInteger(draft.step) 
-        && draft.step >= 1 && draft.step <= 3
+    const validStep = Number.isInteger(draft.step)
+        && draft.step >= 1 && draft.step <= 3;
     const step = validStep && titleInput.value.trim().length >= 2
         ? draft.step : 1;
+
     if(step === 3) updateSummary();
+
     showStep(step);
     draftStatus.textContent = `작성 내용을 불러왔어요. ${step}단계부터 이어서 작성할 수 있어요.`;
     draftDiscard.hidden = false;
@@ -276,28 +319,37 @@ function clearDraft(){
     draftStatus.textContent = "";
 }
 
+// 학습 목표 입력란 초기화
+function resetGoalInputs() {
+    const inputs = goalList.querySelectorAll("input");
+
+    inputs.forEach((input, index) => {
+        if(index >= 3){
+            input.remove();
+        } else {
+            input.value = "";
+        }
+    });
+    addGoalButton.disabled = false;
+}
+
 draftDiscard.addEventListener("click", () => {
     if(isSubmitting) return;
     clearDraft();
     form.reset();
+    resetGoalInputs();
     syncTimeOptions();
+
     titleError.textContent = "";
     titleInput.removeAttribute("aria-invalid");
     updateTitleExperience();
-    nicknameCount.textContent = "0 / 10자";
+    subjectCount.textContent = "0 / 20자";
     showStep(1);
     draftStatus.textContent = "처음부터 입력할 수 있어요.";
     titleInput.focus();
 });
 
-// 난이도
-function difficultyText(plan) {
-    if (plan.difficulty === "easy") return "쉬움";
-    if (plan.difficulty === "hard") return "어려움";
-    return "보통";
-}
-
-// 훈련 시간
+// 학습 시간
 function timeText(plan) {
     return plan.timeIncluded
         ? `${plan.trainingTime}분`
@@ -310,13 +362,10 @@ function updateSummary() {
 
     document.querySelector("#summary-title").textContent =
         values.title;
-
-    document.querySelector("#summary-nickname").textContent =
-        values.nickname || "입력 안 함";
-
-    document.querySelector("#summary-difficulty").textContent =
-        difficultyText(values);
-
+    document.querySelector("#summary-subject").textContent =
+        values.subject || "입력 안 함";
+    document.querySelector("#summary-goals").textContent =
+        values.goals.join("\n") || "입력 안 함";
     document.querySelector("#summary-time").textContent =
         timeText(values);
 }
@@ -342,9 +391,15 @@ titleInput.addEventListener("input", () => {
 });
 
 // 학습자 이름 글자 수 표시
-nicknameInput.addEventListener("input", () => {
-    nicknameCount.textContent =
-        `${nicknameInput.value.length} / 10자`;
+subjectInput.addEventListener("input", () => {
+    subjectCount.textContent =
+        `${subjectInput.value.length} / 20자`;
+});
+
+// 과목 이름 글자 수 표시
+subjectInput.addEventListener("input", () => {
+    subjectCount.textContent =
+        `${subjectInput.value.length} / 20자`;
 });
 
 function syncTimeOptions(){
@@ -356,7 +411,7 @@ function syncTimeOptions(){
     });
 }
 
-// 훈련 시간 설정 여부
+// 학습 시간 설정 여부
 timeOption.addEventListener("change", syncTimeOptions);
 syncTimeOptions();
 
@@ -406,7 +461,7 @@ document.querySelector("#edit-info").addEventListener("click", () => {
     showStep(1);
 });
 
-// 조건 수정
+// 학습 목표 및 시간 수정
 document.querySelector("#edit-options").addEventListener("click", () => {
     showStep(2);
 });
@@ -417,6 +472,7 @@ function saveCurrentPlan() {
             ? crypto.randomUUID()
             : `${Date.now()}-${Math.random()}`,
         ...getFormValues(),
+        completedGoals: [],
         cancelled: false,
         createdAt: new Date().toISOString()
     };
@@ -435,7 +491,7 @@ function saveCurrentPlan() {
     });
     renderPlans();
     archiveStatus.textContent = `‘${plan.title}’ 계획을 저장했습니다.`;
-    completeMessage.textContent = `‘${plan.title}’ 계획을 내 계획에서 다시 확인할 수 있습니다.`;
+    completeMessage.textContent = `‘${plan.title}’ 계획을 내 학습 계획에서 다시 확인할 수 있습니다.`;
     return true;
 }
 
@@ -444,7 +500,7 @@ document.querySelector("#restart-button").addEventListener("click", () => {
     clearDraft();
     form.reset();
     syncTimeOptions();
-    nicknameCount.textContent = "0 / 10자";
+    subjectCount.textContent = "0 / 20자";
     titleError.textContent = "";
     titleInput.removeAttribute("aria-invalid");
     titleField.classList.remove("is-valid", "has-error");
@@ -511,11 +567,34 @@ navLinks.forEach((link) => {
     });
 });
 
+// 학습 계획 상태 확인
+function getPlanState(plan) {
+    if (plan.cancelled) return "canceled";
+    if (plan.goals.length > 0 &&
+        plan.completedGoals.length === plan.goals.length) {
+            return "completed";
+    }
+    if (plan.completedGoals.length > 0) { 
+        return "progress";
+    }
+    return "active";
+}
+
+// 학습 계획 상태 문구
+function planStateText(plan) {
+    const state = getPlanState(plan);
+
+    if (state === "canceled") return "취소됨";
+    if (state === "completed") return "완료됨";
+    if (state === "progress") return "진행 중";
+
+    return "저장됨";
+}
+
 function getVisiblePlans(){
     return plans.filter((plan) => {
         if(currentFilter === "all") return true;
-        if(currentFilter === "canceled") return plan.cancelled;
-        return !plan.cancelled;
+        return getPlanState(plan) === currentFilter;
     });
 }
 
@@ -531,7 +610,7 @@ function createPlanCard(plan) {
     const state = createText(
         "span",
         "plan-state",
-        plan.cancelled ? "취소됨" : "저장됨"
+        planStateText(plan)
     );
     top.append(state);
 
@@ -557,9 +636,46 @@ function createPlanCard(plan) {
         createText(
             "p",
             "plan-meta",
-            `${difficultyText(plan)} 난이도 · ${timeText(plan)}`
+            `${plan.subject || "과목 미설정"} · ${timeText(plan)}`
         )
     );
+
+        // 학습 목표 체크리스트
+    const checklist = document.createElement("div");
+    checklist.className = "plan-checklist";
+
+    const checklistHeading = document.createElement("div");
+    checklistHeading.className = "checklist-heading";
+
+    checklistHeading.append(
+        createText("span", "", "세부 학습 목표"),
+        createText(
+            "span",
+            "checklist-count",
+            `${plan.completedGoals.length} / ${plan.goals.length}`
+        )
+    );
+
+    checklist.append(checklistHeading);
+
+    plan.goals.forEach((goal, index) => {
+        const label = document.createElement("label");
+        label.className = "checklist-item";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = plan.completedGoals.includes(index);
+        checkbox.disabled = plan.cancelled;
+        checkbox.dataset.id = plan.id;
+        checkbox.dataset.goalIndex = index;
+
+        label.append(
+            checkbox,
+            createText("span", "", goal)
+        );
+        checklist.append(label);
+    });
+    card.append(checklist);
 
     const actions = document.createElement("div");
     actions.className = "plan-actions";
@@ -606,8 +722,8 @@ function renderPlans() {
             ? "선택한 상태의 계획이 없어요."
             : "아직 저장한 계획이 없어요.";
         emptyDescription.textContent = filtered
-            ? "다른 상태를 계획해 보세요."
-            : "첫 기억력 훈련 계획을 만들면 이곳에서 다시 볼 수 있습니다.";
+            ? "다른 상태를 선택해 보세요."
+            : "나만의 첫 번째 학습 계획을 만들어 보세요.";
         emptyAction.hidden = false;
         emptyAction.textContent = filtered ? "전체 보기" : "계획 만들러 가기";
         emptyAction.href = filtered ? "#archive":"#planner";
@@ -620,75 +736,7 @@ function renderPlans() {
     );
 
     visiblePlans.forEach((plan) => {
-        const card = document.createElement("li");
-
-        card.className =
-            `plan-card${plan.cancelled ? " is-cancelled" : ""}`;
-
-        const top = document.createElement("div");
-        top.className = "plan-card-top";
-
-        top.append(
-            createText(
-                "span",
-                "plan-state",
-                plan.cancelled ? "취소됨" : "저장됨"
-            )
-        );
-
-        const date = new Date(plan.createdAt);
-
-        if (!Number.isNaN(date.getTime())) {
-            top.append(
-                createText(
-                    "time",
-                    "plan-date",
-                    new Intl.DateTimeFormat("ko-KR", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric"
-                    }).format(date)
-                )
-            );
-        }
-
-        card.append(top);
-        card.append(createText("h3", "plan-title", plan.title));
-
-        card.append(
-            createText(
-                "p",
-                "plan-meta",
-                `${difficultyText(plan)} 난이도 · ${timeText(plan)}`
-            )
-        );
-
-        const actions = document.createElement("div");
-        actions.className = "plan-actions";
-
-        const openButton = createText(
-            "button",
-            "button button-secondary",
-            "내용 보기"
-        );
-
-        openButton.type = "button";
-        openButton.dataset.action = "open";
-        openButton.dataset.id = plan.id;
-
-        const toggleButton = createText(
-            "button",
-            "button button-text",
-            plan.cancelled ? "취소 되돌리기" : "계획 취소하기"
-        );
-
-        toggleButton.type = "button";
-        toggleButton.dataset.action = "toggle";
-        toggleButton.dataset.id = plan.id;
-
-        actions.append(openButton, toggleButton);
-        card.append(actions);
-        planList.append(card);
+        planList.append(createPlanCard(plan));
     });
 }
 
@@ -720,6 +768,41 @@ emptyState.querySelector("a").addEventListener("click", (event) => {
     allButton.focus();
 })
 
+planList.addEventListener("change", (event) => {
+    const checkbox = event.target;
+    if(!checkbox.matches('input[type="checkbox"][data-goal-index]')) 
+        return;
+    const plan = plans.find(
+        (item) => item.id === checkbox.dataset.id
+    );
+    if(!plan || plan.cancelled) 
+        return;
+    const index = Number(checkbox.dataset.goalIndex);
+    if(checkbox.checked){
+        if(!plan.completedGoals.includes(index)){
+            plan.completedGoals.push(index);
+        }
+    } else {
+        plan.completedGoals = plan.completedGoals.filter(
+            (item) => item !== index
+        );
+    }
+
+    const persisted = savePlans();
+    renderPlans();
+
+    archiveStatus.textContent = persisted
+        ? `‘${plan.title}’ 학습 목표 ${plan.completedGoals.length} / ${plan.goals.length}개 완료`
+        : "완료 상태를 저장하지 못했어요.";
+    const nextCheckbox = [...planList.querySelectorAll("input[data-goal-index]")]
+        .find((input) =>
+            input.dataset.id === plan.id &&
+            Number(input.dataset.goalIndex) === index
+        );
+    const selectedFilter = document.querySelector('.filter-button[aria-pressed="true"]');
+    (nextCheckbox || selectedFilter)?.focus();
+});
+
 // 저장한 계획 보기 및 취소
 planList.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-action]");
@@ -736,19 +819,14 @@ planList.addEventListener("click", (event) => {
     if (button.dataset.action === "open") {
         document.querySelector("#dialog-title").textContent =
             plan.title;
-
         document.querySelector("#dialog-status").textContent =
-            plan.cancelled ? "취소된 계획입니다." : "저장된 계획입니다.";
-
-        document.querySelector("#dialog-nickname").textContent =
-            plan.nickname || "입력 안 함";
-
-        document.querySelector("#dialog-difficulty").textContent =
-            difficultyText(plan);
-
+            planStateText(plan);
+        document.querySelector("#dialog-subject").textContent =
+            plan.subject || "입력 안 함";
+        document.querySelector("#dialog-goals").textContent =
+            plan.goals.join("\n") || "입력 안 함";
         document.querySelector("#dialog-time").textContent =
             timeText(plan);
-
         planDialog.showModal();
         return;
     }
@@ -780,9 +858,106 @@ planList.addEventListener("click", (event) => {
 document.querySelector("#dialog-close").addEventListener("click", () => {
     planDialog.close();
 });
-
 document.querySelector("#dialog-done").addEventListener("click", () => {
     planDialog.close();
+});
+
+// 학습 타이머
+const timerInputs = document.querySelectorAll('input[name="timer-time"]');
+const timerDisplay = document.querySelector("#timer-display");
+const timerStart = document.querySelector("#timer-start");
+const timerPause = document.querySelector("#timer-pause");
+const timerReset = document.querySelector("#timer-reset");
+const timerStatus = document.querySelector("#timer-status");
+
+let remainingTime = 20 * 60;
+let timerId = null;
+
+// 남은 학습 시간 표시
+function updateTimerDisplay() {
+    const minutes = Math.floor(remainingTime / 60);
+    const seconds = remainingTime % 60;
+
+    timerDisplay.textContent =
+        `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+// 학습 시간 선택
+timerInputs.forEach((input) => {
+    input.addEventListener("change", () => {
+        remainingTime = Number(input.value) * 60;
+        updateTimerDisplay();
+        timerStart.disabled = false;
+        timerPause.disabled = true;
+        timerStart.textContent = "시작하기";
+        timerStatus.textContent = "";
+    });
+});
+
+// 타이머 시작
+timerStart.addEventListener("click", () => {
+    if(timerId !== null || remainingTime <= 0) 
+        return;
+
+    timerStart.disabled = true;
+    timerPause.disabled = false;
+    timerStatus.textContent = "학습을 진행하고 있어요.";
+
+    timerInputs.forEach((input) => {
+        input.disabled = true;
+    });
+
+    timerId = setInterval(() => {
+        remainingTime--;
+        updateTimerDisplay();
+
+        if(remainingTime <= 0){
+            clearInterval(timerId);
+            timerId = null;
+
+            timerStart.disabled = true;
+            timerPause.disabled = true;
+            timerStatus.textContent = "학습 시간이 끝났어요. 수고했어요!";
+
+            timerInputs.forEach((input) => {
+                input.disabled = false;
+            });
+        }
+    }, 1000);
+});
+
+// 타이머 일시 정지
+timerPause.addEventListener("click", () => {
+    clearInterval(timerId);
+    timerId = null;
+
+    timerStart.disabled = false;
+    timerPause.disabled = true;
+    timerStart.textContent = "다시 시작하기";
+    timerStatus.textContent = "학습을 일시 정지했어요.";
+});
+
+// 타이머 초기화
+timerReset.addEventListener("click", () => {
+    clearInterval(timerId);
+    timerId = null;
+
+    const selectedTime = document.querySelector(
+        'input[name="timer-time"]:checked'
+    ).value;
+
+    remainingTime = Number(selectedTime) * 60;
+
+    updateTimerDisplay();
+
+    timerStart.disabled = false;
+    timerPause.disabled = true;
+    timerStart.textContent = "시작하기";
+    timerStatus.textContent = "";
+
+    timerInputs.forEach((input) => {
+        input.disabled = false;
+    });
 });
 
 // 다크 모드
