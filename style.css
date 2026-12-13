@@ -314,7 +314,7 @@ button:disabled {
     opacity: .6;
 }
 
-/* 훈련 계획 영역 */
+/* 학습 계획 영역 */
 .container {
     width: 100%;
     max-width: 1100px;
@@ -410,7 +410,7 @@ button:disabled {
     color: var(--green);
 }
 
-/* 훈련 계획 카드 */
+/* 학습 계획 카드 */
 .planner-card {
     overflow: hidden;
     border: 1px solid var(--line);
@@ -524,7 +524,6 @@ button:disabled {
 }
 
 .field > label,
-.choice-fieldset legend,
 .qna-options legend {
     display: block;
     margin-bottom: 9px;
@@ -544,7 +543,8 @@ button:disabled {
 
 .optional { color: var(--muted); }
 
-.field input[type="text"] {
+.field input[type="text"],
+#goal-list input[type="text"] {
     width: 100%;
     min-height: 50px;
     padding: 12px 15px;
@@ -555,7 +555,8 @@ button:disabled {
     outline: none;
 }
 
-.field input[type="text"]:focus {
+.field input[type="text"]:focus,
+#goal-list input[type="text"]:focus {
     border-color: var(--green);
     box-shadow: 0 0 0 3px rgba(63, 121, 91, .12);
 }
@@ -577,7 +578,10 @@ button:disabled {
     font-weight: 800;
 }
 
-.field input::placeholder { color: #8993a8; }
+.field input::placeholder,
+#goal-list input::placeholder {
+    color: #8993a8;
+}
 
 .field-help {
     margin: 5px 0 0;
@@ -615,61 +619,21 @@ button:disabled {
     visibility: hidden;
 }
 
-/* 훈련 난이도 */
-.choice-fieldset,
+/* 세부 학습 목표 */
+#goal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#add-goal { margin-top: 12px; }
+
+/* 학습 시간 선택 */
 .qna-options {
     padding: 0;
     border: 0;
 }
 
-.duration-options {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-}
-
-.choice-card {
-    display: block;
-    cursor: pointer;
-}
-
-.choice-card input {
-    position: absolute;
-    opacity: 0;
-}
-
-.choice-card span {
-    display: flex;
-    flex-direction: column;
-    min-height: 96px;
-    padding: 17px;
-    border: 1px solid var(--line);
-    border-radius: 11px;
-    background: var(--surface);
-}
-
-.choice-card strong {
-    color: var(--ink);
-    font-size: 18px;
-}
-
-.choice-card small {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.choice-card input:checked + span {
-    border-color: var(--green);
-    background: var(--surface-soft);
-    box-shadow: inset 0 0 0 1px var(--green);
-}
-
-.choice-card input:focus-visible + span {
-    outline: 3px solid var(--green);
-    outline-offset: 3px;
-}
-
-/* 훈련 시간 선택 */
 .qna-field { margin-top: 29px; }
 
 .check-row {
@@ -778,6 +742,9 @@ button:disabled {
     overflow-wrap: anywhere;
 }
 
+#summary-goals,
+#dialog-goals { white-space: pre-line; }
+
 /* 저장 완료 화면 */
 .complete-step {
     display: flex;
@@ -810,7 +777,7 @@ button:disabled {
     margin-top: 16px;
 }
 
-/* 내 훈련 계획 */
+/* 내 학습 계획 */
 .archive-section { padding-bottom: 30px; }
 
 .count-badge {
@@ -989,6 +956,51 @@ body.dark .is-cancelled .plan-state {
     font-size: 13px;
 }
 
+/* 학습 목표 체크리스트 */
+.plan-checklist {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-soft);
+}
+
+.checklist-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.checklist-count { color: var(--green); }
+
+.checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.checklist-item input {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    margin: 3px 0 0;
+    accent-color: var(--green);
+}
+
+.checklist-item span { overflow-wrap: anywhere;}
+
+.checklist-item input:checked + span {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
 .plan-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1052,6 +1064,55 @@ body.dark .is-cancelled .plan-state {
     margin-top: 25px;
 }
 
+/* 학습 타이머 */
+.timer-card {
+    padding: 40px 24px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.timer-options {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.timer-options legend {
+    margin: 0 auto 15px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.timer-options .inline-options { justify-content: center; }
+
+.timer-display {
+    margin: 30px 0;
+    color: var(--green);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.timer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.timer-status {
+    min-height: 24px;
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
 /* 다크 모드 */
 body.dark {
     color-scheme: dark; 
@@ -1109,10 +1170,7 @@ body.dark .plan-dialog {
     border-color: var(--line);
 }
 
-body.dark .progress-item.is-current,
-body.dark .choice-card input:checked + span {
-    background-color: var(--surface-soft);
-}
+body.dark .progress-item.is-current { background-color: var(--surface-soft); }
 
 body.dark .progress-item.is-current span,
 body.dark .progress-item.is-done span {
@@ -1120,12 +1178,6 @@ body.dark .progress-item.is-done span {
     color: #0b1712;
 }
 
-body.dark .choice-card span {
-    background-color: var(--surface);
-    border-color: var(--line);
-}
-
-body.dark .choice-card strong,
 body.dark .summary-list dd,
 body.dark .check-row strong,
 body.dark .inline-options label {
@@ -1335,15 +1387,6 @@ body.dark .dialog-status {
         padding: 28px 20px 32px;
     }
     .flow-step h3 { font-size: 23px; }
-    .duration-options { gap: 7px; }
-    .choice-card span {
-        min-height: 86px;
-        padding: 12px 7px;
-        align-items: center;
-        text-align: center;
-    }
-    .choice-card strong { font-size: 16px; }
-    .choice-card small { font-size: 10px; }
     .step-actions {
         align-items: stretch;
         flex-direction: column-reverse;
@@ -1354,6 +1397,8 @@ body.dark .dialog-status {
     .complete-actions { width: 100%; }
     .summary-list div { gap: 10px; }
     .summary-list dd { max-width: 62%; }
+    .timer-card{ padding: 28px 20px; }
+    .timer-actions{ flex-direction: column; }
 }
 
 @media(min-width: 601px) and (max-width: 900px){
