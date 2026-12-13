@@ -53,6 +53,8 @@ const emptyState = document.querySelector("#empty-state");
 const planCount = document.querySelector("#plan-count");
 const archiveStatus = document.querySelector("#archive-status");
 const planDialog = document.querySelector("#plan-dialog");
+const deleteDialog = document.querySelector("#delete-dialog");
+let selectedDeletePlan = null;
 const navLinks = document.querySelectorAll(".main-nav a");
 const menuToggle = document.querySelector("#menu-toggle");
 const mainNav = document.querySelector("#main-nav");
@@ -87,6 +89,8 @@ function readPlans() {
                 timeIncluded: plan.timeIncluded === true,
                 trainingTime: ["10", "20", "30", "5", "15"].includes(plan.trainingTime)
                     ? plan.trainingTime : "20",
+                cancelled: plan.cancelled === true,
+                createdAt: plan.createdAt
             }));
     } catch {
         return [];
@@ -390,12 +394,6 @@ titleInput.addEventListener("input", () => {
     }
 });
 
-// 학습자 이름 글자 수 표시
-subjectInput.addEventListener("input", () => {
-    subjectCount.textContent =
-        `${subjectInput.value.length} / 20자`;
-});
-
 // 과목 이름 글자 수 표시
 subjectInput.addEventListener("input", () => {
     subjectCount.textContent =
@@ -483,9 +481,9 @@ function saveCurrentPlan() {
         return false;
     }
     clearDraft();
-    currentFilter = "active";
+    currentFilter = "all";
     filterButtons.forEach((button) => {
-        const selected = button.dataset.filter === "active";
+        const selected = button.dataset.filter === "all";
         button.classList.toggle("is-active", selected);
         button.setAttribute("aria-pressed", String(selected));
     });
@@ -499,6 +497,7 @@ function saveCurrentPlan() {
 document.querySelector("#restart-button").addEventListener("click", () => {
     clearDraft();
     form.reset();
+    resetGoalInputs();
     syncTimeOptions();
     subjectCount.textContent = "0 / 20자";
     titleError.textContent = "";
@@ -699,10 +698,23 @@ function createPlanCard(plan) {
     toggleButton.dataset.id = plan.id;
 
     actions.append(openButton, toggleButton);
+
+    // 학습 계획 삭제 버튼
+    const deleteButton = createText(
+        "button",
+        "button button-text button-delete",
+        "삭제하기"
+    );
+    deleteButton.type = "button";
+    deleteButton.dataset.action = "delete";
+    deleteButton.dataset.id = plan.id;
+
+    actions.append(deleteButton);
     card.append(actions);
 
     return card;
 }
+
 
 // 저장된 계획 목록 표시
 function renderPlans() {
@@ -831,14 +843,21 @@ planList.addEventListener("click", (event) => {
         return;
     }
 
-    if(button.dataset.action !== "toggle") return;
+    // 학습 계획 삭제 확인
+    if (button.dataset.action === "delete") {
+        selectedDeletePlan = plan;
+        document.querySelector("#delete-plan-name").textContent =
+            plan.title;
+        document.querySelector("#delete-dialog").showModal();
+        return;
+    }
 
+    if(button.dataset.action !== "toggle") return;
     const wasCancelled = plan.cancelled;
     plan.cancelled = !wasCancelled;
 
     const persisted = savePlans();
     renderPlans();
-
     archiveStatus.textContent = persisted
         ? `‘${plan.title}’ 계획을 ${wasCancelled
             ? "다시 사용할 수 있습니다"
@@ -860,6 +879,45 @@ document.querySelector("#dialog-close").addEventListener("click", () => {
 });
 document.querySelector("#dialog-done").addEventListener("click", () => {
     planDialog.close();
+});
+
+// 삭제 확인 팝업 닫기
+document.querySelector("#delete-close").addEventListener("click", () => {
+    deleteDialog.close();
+});
+document.querySelector("#delete-cancel").addEventListener("click", () => {
+    deleteDialog.close();
+});
+deleteDialog.addEventListener("close", () => {
+    selectedDeletePlan = null;
+});
+
+// 학습 계획 삭제 실행
+document.querySelector("#delete-confirm").addEventListener("click", () => {
+    if (!selectedDeletePlan) return;
+    const plan = selectedDeletePlan;
+    const previousPlans = [...plans];
+
+    plans = plans.filter((item) => item.id !== plan.id);
+    
+    if (!savePlans()) {
+        plans = previousPlans;
+        deleteDialog.close();
+        archiveStatus.textContent =
+            "계획을 삭제하지 못했어요. 다시 시도해 주세요.";
+        return;
+    }
+    deleteDialog.close();
+    renderPlans();
+
+    archiveStatus.textContent =
+        `‘${plan.title}’ 계획을 삭제했습니다.`;
+
+    const selectedFilter = document.querySelector(
+        '.filter-button[aria-pressed="true"]'
+    );
+
+    selectedFilter?.focus();
 });
 
 // 학습 타이머

@@ -63,7 +63,12 @@
         </section>
 
         <section id="features" class="section container">
-            <h2>암기 학습 방법</h2>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">STUDY METHODS</p>
+                    <h2>암기 학습 방법</h2>
+                </div>
+            </div>
             <div class = "tabs" role = "tablist" aria-label = "학습 기능 선택">
                 <button 
                     id = "tab-practice" 
@@ -387,6 +392,41 @@
                     type="button">
                 확인했어요
             </button>
+        </dialog>
+
+        <!-- 학습 계획 삭제 확인 -->
+        <dialog id="delete-dialog"
+                class="plan-dialog"
+                aria-labelledby="delete-title"
+                aria-describedby="delete-description">
+
+            <div class="dialog-top">
+                <p class="eyebrow">DELETE PLAN</p>
+                <button id="delete-close"
+                        class="icon-button"
+                        type="button"
+                        aria-label="삭제 확인 닫기">×</button>
+            </div>
+
+            <h2 id="delete-title">학습 계획을 삭제할까요?</h2>
+            <p id="delete-plan-name"></p>
+            <p id="delete-description">
+                삭제한 학습 계획은 다시 복구할 수 없어요.
+            </p>
+
+            <div class="delete-actions">
+                <button id="delete-cancel"
+                        class="button button-secondary"
+                        type="button"
+                        autofocus>
+                    취소
+                </button>
+                <button id="delete-confirm"
+                        class="button button-danger"
+                        type="button">
+                    삭제하기
+                </button>
+            </div>
         </dialog>
 
         <!-- 학습 타이머 -->

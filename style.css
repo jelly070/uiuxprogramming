@@ -11,7 +11,7 @@
     --light-mint: #A4C3AC;
     --dark-green: #193D2B;
     --mint: #A8D8B8;
-    --danger: #b43147;
+    --danger: #DC2626;
     --success: #356AC3;
     --success-bg: #EAF2FF;
     --shadow: 0 18px 48px rgba(17, 70, 35, .07);
@@ -348,7 +348,7 @@ button:disabled {
 .eyebrow {
     margin-bottom: 15px;
     color: var(--green);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 800;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -1014,6 +1014,10 @@ body.dark .is-cancelled .plan-state {
     font-size: 13px;
 }
 
+/* 학습 계획 삭제 버튼 */
+.button-delete { color: var(--danger); }
+.button-delete:hover { color: var(--danger); }
+
 /* 저장한 계획 상세 보기 */
 .plan-dialog {
     width: min(100% - 32px, 520px);
@@ -1062,6 +1066,38 @@ body.dark .is-cancelled .plan-state {
 .plan-dialog > .button {
     width: 100%;
     margin-top: 25px;
+}
+
+/* 학습 계획 삭제 확인 */
+#delete-plan-name {
+    margin-top: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+#delete-description {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.delete-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.delete-actions .button { flex: 1; }
+
+.button-danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+}
+
+.button-danger:hover {
+    background: var(--danger);
+    opacity: 0.85;
 }
 
 /* 학습 타이머 */
@@ -1122,13 +1158,13 @@ body.dark {
     --ink: #f0f5f1;
     --muted: #b4c8bb;
     --line: #395343;
-    --green: #8cc6a1;
-    --green-hover: #6fae87;
-    --light-green: #EAF4EC;
+    --green: #72AD88;
+    --green-hover: #609674;
+    --light-green: #294332;
     --light-mint: #789C83;
     --dark-green: #10261B;
     --mint: #A8D8B8;
-    --danger: #ff9baa;
+    --danger: #DC2626;
     --success: #8CB5FF;
     --success-bg: #203657;
     --shadow: 0 18px 48px rgba(0, 0, 0, .17);
@@ -1145,7 +1181,16 @@ body.dark nav a {
     color: var(--muted);
 }
 
-body.dark nav a:hover { color: var(--green); }
+body.dark .main-nav a:hover {
+    background: var(--surface-soft);
+    color: var(--ink);
+}
+
+body.dark .main-nav a.is-current,
+body.dark .main-nav a.is-current:hover {
+    background: var(--light-green);
+    color: var(--ink);
+}
 
 body.dark .panel { background-color: var(--surface); }
 
@@ -1193,6 +1238,12 @@ body.dark .button-primary {
     color: #0b1712;
 }
 
+body.dark .filter-button.is-active {
+    background: var(--light-green);
+    border-color: var(--green);
+    color: var(--ink);
+}
+
 body.dark .button-secondary {
     background-color: var(--surface);
     border-color: var(--line);
@@ -1202,6 +1253,11 @@ body.dark .button-secondary {
 body.dark .button-text {
     background-color: transparent;
     color: var(--green);
+}
+
+body.dark .button-delete,
+body.dark .button-delete:hover {
+    color: var(--danger);
 }
 
 body.dark .theme-button,
