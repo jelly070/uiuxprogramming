@@ -16,15 +16,12 @@
     <a class="skip-link" href="#top">본문 바로가기</a>
     <header class="site-header">
     <div class="container header-inner">
-
         <a class="brand" href="#top" aria-label="Memory Up 맨 위로">
-            <span>Memory Up | 기억력 훈련 서비스</span>
+            <span>Memory Up | 암기 학습 지원 서비스</span>
         </a>
-
         <a class="sidebar-cta" href="#planner">
             <span aria-hidden="true">+</span> 새 계획 만들기
         </a>
-
         <button id = "menu-toggle"
                 class="menu-toggle" 
                 type="button" 
@@ -32,15 +29,14 @@
                 aria-expanded="false">
             메뉴 열기
         </button>
-
         <nav id="main-nav" class="main-nav" aria-label="주요 메뉴">
             <ul>
-                <li><a href="#features">훈련 기능</a></li>
-                <li><a href="#planner">기억력 훈련 계획 만들기</a></li>
-                <li><a href="#archive">내 훈련 계획</a></li>
+                <li><a href="#features">암기 학습 방법</a></li>
+                <li><a href="#planner">학습 계획 만들기</a></li>
+                <li><a href="#archive">내 학습 계획</a></li>
+                <li><a href="#timer">학습 타이머</a></li>
             </ul>
         </nav>
-
         <button id="theme-button"
                 class="theme-button"
                 type="button"
@@ -54,26 +50,21 @@
         <section class="hero container" aria-labelledby="hero-title">
             <div class="hero-copy">
                 <p class="eyebrow">MEMORY UP</p>
-
                 <h1 id="hero-title">
-                    오늘의 기억력 훈련을<br>
-                    <em>계획해 보세요.</em>
+                    오늘의 암기 학습<br>
+                    <em>계획부터 실천까지</em>
                 </h1>
-
                 <p class="hero-description">
-                    기억력 훈련 계획을 만들고 저장해 보세요.
-                    저장한 계획은 다시 확인하거나 취소할 수 있습니다.
+                    나만의 학습 계획을 세우고 목표를 달성해 보세요. <br>
+                    학습 계획을 저장하고 진행 상황을 확인할 수 있어요.
                 </p>
-
-                <a class="button button-primary" href="#planner">
-                    새 훈련 계획 만들기 →
-                </a>
+                <a class="button button-primary" href="#planner">새 학습 계획 만들기 →</a>
             </div>
         </section>
 
-        <section id="features">
-            <h2>훈련 기능</h2>
-            <div class = "tabs" role = "tablist" aria-label = "기능 선택">
+        <section id="features" class="section container">
+            <h2>암기 학습 방법</h2>
+            <div class = "tabs" role = "tablist" aria-label = "학습 기능 선택">
                 <button 
                     id = "tab-practice" 
                     class = "tab is-active"
@@ -82,9 +73,9 @@
                     aria-selected = "true" 
                     aria-controls = "feature-practice"
                     data-target = "#feature-practice">
-                    단계별 연습
+                    학습 계획 세우기
                 </button>     
-                    
+
                 <button
                     id = "tab-test" 
                     class = "tab" 
@@ -93,7 +84,7 @@
                     aria-selected = "false" 
                     aria-controls = "feature-test"
                     data-target = "#feature-test">
-                    기억력 테스트
+                    체크리스트
                 </button>
 
                 <button
@@ -104,7 +95,7 @@
                     aria-selected = "false" 
                     aria-controls = "feature-results"
                     data-target = "#feature-results">
-                    학습 결과 확인
+                    학습 타이머
                 </button>
             </div>
 
@@ -113,8 +104,10 @@
                 class = "panel is-active"
                 role = "tabpanel"
                 aria-labelledby = "tab-practice">
-                <h3>단계별 암기 연습</h3>
-                <p>단어와 그림을 활용하여 단계별로 기억력을 훈련할 수 있습니다.</p>
+                <h3>학습 계획 세우기</h3>
+                <p> 암기할 내용을 정하고 학습 목표와 시간을 설정해 보세요.<br>
+                    학습할 내용이 많다면 여러 계획으로 나누어 진행할 수 있어요.
+                </p>
             </div>
 
             <div
@@ -123,8 +116,10 @@
                 role = "tabpanel"
                 aria-labelledby = "tab-test"
                 hidden>
-                <h3>기억력 테스트</h3>
-                <p>다양한 문제를 풀며 자신의 기억력을 확인할 수 있습니다.</p>
+                <h3>체크리스트</h3>
+                <p> 저장한 학습 계획의 세부 목표를 확인하고 완료한 항목을 체크해 보세요.<br>
+                    남은 목표와 학습 진행 상황을 쉽게 확인할 수 있어요. 
+                </p>
             </div>
 
             <div
@@ -133,59 +128,54 @@
                 role = "tabpanel"
                 aria-labelledby = "tab-results"
                 hidden>
-                <h3>학습 결과 확인</h3>
-                <p>훈련 결과를 확인하고 자신의 학습 진행 상황을 살펴볼 수 있습니다.</p>
+                <h3>학습 타이머</h3>
+                <p> 원하는 학습 시간을 설정하고 암기할 내용에 집중해 보세요. <br>
+                    정해진 시간 동안 학습하며 효율적으로 시간을 관리할 수 있어요.
+                </p>
             </div>
         </section>
 
-        <!-- 기억력 훈련 계획 만들기 -->
+        <!-- 학습 계획 만들기 -->
         <section id="planner" class="section container" aria-labelledby="planner-title">
             <div class="section-heading">
                 <div>
-                    <p class="eyebrow">NEW SESSION</p>
-                    <h2 id="planner-title">기억력 훈련 계획 만들기</h2>
+                    <p class="eyebrow">NEW PLAN</p>
+                    <h2 id="planner-title">학습 계획 만들기</h2>
                 </div>
                 <p>이전 단계로 돌아가도 입력한 내용은 유지됩니다.</p>
             </div>
-
             <div class="planner-card">
                 <ol class="progress" aria-label="계획 설정 진행 단계">
                     <li class="progress-item is-current" aria-current="step">
-                        <span>1</span> 훈련 정보
+                        <span>1</span> 학습 정보
                     </li>
                     <li class="progress-item">
-                        <span>2</span> 훈련 조건
+                        <span>2</span> 학습 목표 및 시간
                     </li>
                     <li class="progress-item">
                         <span>3</span> 내용 확인
                     </li>
                 </ol>
-
                 <div class="draft-notice">
                     <p id = "draft-status" role="status" aria-live="polite"></p>
                     <button id="draft-discard" class="button button-secondary" type="button" hidden>처음부터 입력하기</button>
                 </div>
 
                 <form id="plan-form" novalidate>
-                    <!-- STEP 01 : 훈련 정보 -->
+                    <!-- STEP 01 : 학습 정보 -->
                     <div class="flow-step" data-step="1">
-                        <p class="step-kicker">STEP 01 / 훈련 정보</p>
-                        <h3>어떤 기억력 훈련을 계획하나요?</h3>
-                        <p class="step-description">
-                            계획을 다시 찾을 수 있도록 훈련 제목을 적어 주세요.
-                        </p>
-
+                        <p class="step-kicker">STEP 01 / 학습 정보</p>
+                        <h3>어떤 내용을 학습할까요?</h3>
+                        <p class="step-description">암기하고 싶은 내용의 학습 제목을 적어 주세요.</p>
                         <div class="field" id="title-field">
-                            <label for="training-title">
-                                훈련 제목 <span class="required">필수</span>
-                            </label>
+                            <label for="training-title">학습 제목 <span class="required">필수</span></label>
                             <input
                                 id="training-title"
                                 name="title"
                                 type="text"
                                 minlength="2"
                                 maxlength="60"
-                                required placeholder="예 : 오늘의 기억력 훈련"
+                                required placeholder="예 : 영어 단어 30개 외우기"
                                 aria-describedby="title-help title-count title-error"
                             >
                             <div class="field-meta">
@@ -194,64 +184,59 @@
                             </div>
                             <p id="title-error" class="field-error" role="alert"></p>
                         </div>
-
                         <div class="field">
-                            <label for="nickname">
-                                학습자 이름 <span class="optional">선택</span>
+                            <label for="subject">
+                                학습 과목 <span class="optional">선택</span>
                             </label>
                             <input
-                                id="nickname"
-                                name="nickname"
+                                id="subject"
+                                name="subject"
                                 type="text"
-                                maxlength="10"
-                                placeholder="예 : 홍길동"
-                                aria-describedby="nickname-count"
+                                maxlength="20"
+                                placeholder="예 : 영어, 한국사, 전공"
+                                aria-describedby="subject-count"
                             >
-                            <p id="nickname-count" class="field-help" aria-live="polite">
-                                0 / 10자
-                            </p>
+                            <p id="subject-count" class="field-help" aria-live="polite">0 / 20자</p>
                         </div>
-
                         <div class="step-actions step-actions-end">
                             <button id="info-next" class="button button-primary" type="button">
-                                훈련 조건 선택하기 <span aria-hidden="true">→</span>
+                                학습 목표 설정하기<span aria-hidden="true">→</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- STEP 02 : 훈련 조건 -->
+                    <!-- STEP 02 : 학습 목표 및 시간 -->
                     <div class="flow-step" data-step="2" hidden>
-                        <p class="step-kicker">STEP 02 / 훈련 조건</p>
-                        <h3>어떻게 훈련할까요?</h3>
-                        <p class="step-description">기억력 훈련의 난이도와 시간을 선택하세요.</p>
-
-                        <fieldset class="field choice-fieldset">
-                            <legend>훈련 난이도</legend>
-                            <div class="duration-options">
-                                <label class="choice-card">
-                                    <input type="radio" name="difficulty" value="easy">
-                                    <span>
-                                        <strong>쉬움</strong>
-                                        <small>가볍게 시작하기</small>
-                                    </span>
-                                </label>
-                                <label class="choice-card">
-                                    <input type="radio" name="difficulty" value="normal" checked>
-                                    <span>
-                                        <strong>보통</strong>
-                                        <small>기본 기억력 훈련</small>
-                                    </span>
-                                </label>
-                                <label class="choice-card">
-                                    <input type="radio" name="difficulty" value="hard">
-                                    <span>
-                                        <strong>어려움</strong>
-                                        <small>집중해서 훈련하기</small>
-                                    </span>
-                                </label>
-                            </div>
-                        </fieldset>
-
+                        <p class="step-kicker">STEP 02 / 학습 목표 및 시간</p>
+                        <h3>어떤 목표를 달성하고 싶나요?</h3>
+                        <p class="step-description">학습 목표를 정하고 시간을 설정해 보세요.</p>
+                        <div id="goal-list">
+                            <input
+                                id="goal-1"
+                                name="goal"
+                                type="text"
+                                maxlength="60"
+                                aria-label="첫 번째 학습 목표"
+                                placeholder="첫 번째 학습 목표"
+                            >
+                            <input
+                                id="goal-2"
+                                name="goal"
+                                type="text"
+                                maxlength="60"
+                                aria-label="두 번째 학습 목표"
+                                placeholder="두 번째 학습 목표"
+                            >
+                            <input
+                                id="goal-3"
+                                name="goal"
+                                type="text"
+                                maxlength="60"
+                                aria-label="세 번째 학습 목표"
+                                placeholder="세 번째 학습 목표"
+                            >
+                    </div>
+                        <button id="add-goal" class="button button-secondary" type="button">+ 목표 추가하기</button>
                         <div class="field qna-field">
                             <label class="check-row" for="time-option">
                                 <input
@@ -262,21 +247,19 @@
                                     aria-expanded="false"
                                 >
                                 <span>
-                                    <strong>훈련 시간을 설정할게요</strong>
-                                    <small>원하는 훈련 시간을 선택할 수 있습니다.</small>
+                                    <strong>학습 시간을 설정할게요</strong>
+                                    <small>원하는 학습 시간을 선택할 수 있습니다.</small>
                                 </span>
                             </label>
-
                             <fieldset id="time-options" class="qna-options" hidden>
-                                <legend>훈련 시간</legend>
+                                <legend>학습 시간</legend>
                                 <div class="inline-options">
-                                    <label><input type="radio" name="training-time" value="5">5분</label>
-                                    <label><input type="radio" name="training-time" value="10" checked>10분</label>
-                                    <label><input type="radio" name="training-time" value="15">15분</label>
+                                    <label><input type="radio" name="training-time" value="10">10분</label>
+                                    <label><input type="radio" name="training-time" value="20" checked>20분</label>
+                                    <label><input type="radio" name="training-time" value="30">30분</label>
                                 </div>
                             </fieldset>
                         </div>
-
                         <div class="step-actions">
                             <button id="option-prev" class="button button-secondary" type="button">이전 단계</button>
                             <button id="option-next" class="button button-primary" type="button">내용 확인하기<span aria-hidden="true">→</span></button>
@@ -288,32 +271,30 @@
                         <p class="step-kicker">STEP 03 / 내용 확인</p>
                         <h3>이 계획으로 저장할까요?</h3>
                         <p class="step-description">
-                            내용을 확인한 뒤 저장하세요. 수정 버튼으로 해당 단계로 돌아갈 수 있습니다.
+                            내용을 확인한 뒤 저장하세요. 수정 버튼을 누르면 입력한 내용을 변경할 수 있어요.
                         </p>
-
                         <dl class="summary-list">
-                            <div>
-                                <dt>훈련 제목</dt>
+                            <div>     
+                                <dt>학습 제목</dt>
                                 <dd id="summary-title"></dd>
                             </div>
                             <div>
-                                <dt>학습자 이름</dt>
-                                <dd id="summary-nickname"></dd>
+                                <dt>학습 과목</dt>
+                                <dd id="summary-subject"></dd>
                             </div>
                             <div>
-                                <dt>훈련 난이도</dt>
-                                <dd id="summary-difficulty"></dd>
+                                <dt>세부 학습 목표</dt>
+                                <dd id="summary-goals"></dd>
                             </div>
                             <div>
-                                <dt>훈련 시간</dt>
+                                <dt>학습 시간</dt>
                                 <dd id="summary-time"></dd>
                             </div>
                         </dl>
-
                         <div class="step-actions">
                             <div class="edit-actions">
                                 <button id="edit-info" class="button button-text" type="button">정보 수정</button>
-                                <button id="edit-options" class="button button-text" type="button">조건 수정</button>
+                                <button id="edit-options" class="button button-text" type="button">목표 및 시간 수정</button>
                             </div>
                             <button id="save-plan" class="button button-primary" type="submit">계획 저장하기<span aria-hidden="true">→</span>
                             </button>
@@ -325,90 +306,78 @@
                     <div class="flow-step complete-step" data-step="4" hidden>
                         <div class="complete-mark" aria-hidden="true">✓</div>
                         <p class="step-kicker">계획 저장 완료</p>
-                        <h3>기억력 훈련 계획을 저장했어요.</h3>
-                        <p id="complete-message">
-                            내 훈련 계획에서 다시 확인할 수 있습니다.
-                        </p>
-
+                        <h3>학습 계획을 저장했어요!</h3>
+                        <p id="complete-message">내 학습 계획에서 다시 확인할 수 있습니다.</p>
                         <div class="complete-actions">
                             <a class="button button-primary" href="#archive">
-                                내 훈련 계획 보기 <span aria-hidden="true">↗</span>
+                                내 학습 계획 보기 <span aria-hidden="true">↗</span>
                             </a>
-                            <button id="restart-button" class="button button-secondary" type="button">
-                                새 계획 만들기
-                            </button>
+                            <button id="restart-button" class="button button-secondary" type="button">새 계획 만들기</button>
                         </div>
                     </div>
-
                 </form>
             </div>
         </section>
 
-        <!-- 내 훈련 계획 -->
-        <section id="archive" class="section container archive-section"
-                 aria-labelledby="archive-title">
-
+        <!-- 내 학습 계획 -->
+        <section id="archive" class="section container archive-section" aria-labelledby="archive-title">
             <div class="section-heading">
                 <div>
-                    <p class="eyebrow">MY TRAINING</p>
+                    <p class="eyebrow">MY PLAN</p>
                     <h2 id="archive-title">
-                        내 훈련 계획
+                        내 학습 계획
                         <span id="plan-count" class="count-badge">0</span>
                     </h2>
                 </div>
-                <p>저장한 계획을 다시 확인하거나 취소할 수 있습니다.</p>
+                <p>저장한 학습 계획을 확인하고 완료한 목표를 체크해 보세요.</p>
             </div>
-
-            <div class="plan-filters" role="group" aria-label="훈련 계획 표시 범위">
+            <div class="plan-filters" role="group" aria-label="학습 계획 표시 범위">
                 <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">전체</button>
                 <button class="filter-button" type="button" data-filter="active" aria-pressed="false">저장됨</button>
+                <button class="filter-button" type="button" data-filter="progress" aria-pressed="false">진행 중</button>
+                <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">완료됨</button>
                 <button class="filter-button" type="button" data-filter="canceled" aria-pressed="false">취소됨</button>
             </div>
-
             <p id="archive-status"
                class="archive-status"
                role="status"
-               aria-live="polite"></p>
-
+               aria-live="polite">
+            </p>
             <div id="empty-state" class="empty-state">
                 <span class="empty-icon" aria-hidden="true">↗</span>
-                <h3>아직 저장한 훈련 계획이 없어요.</h3>
-                <p>첫 번째 기억력 훈련 계획을 만들어 보세요.</p>
+                <h3>아직 저장한 학습 계획이 없어요.</h3>
+                <p>나만의 첫 번째 학습 계획을 만들어 보세요.</p>
                 <a class="button button-secondary" href="#planner">
                     계획 만들러 가기
                 </a>
             </div>
-
             <ul id="plan-list"
                 class="plan-list"
-                aria-label="저장한 기억력 훈련 계획"
+                aria-label="저장한 학습 계획"
                 hidden></ul>
 
         </section>
         <dialog id="plan-dialog" class="plan-dialog" aria-labelledby="dialog-title">
-
             <div class="dialog-top">
-                <p class="eyebrow">저장한 훈련 계획</p>
+                <p class="eyebrow">저장한 학습 계획</p>
                 <button id="dialog-close"
                         class="icon-button"
                         type="button"
                         aria-label="계획 상세 닫기">×</button>
             </div>
-
             <h2 id="dialog-title"></h2>
             <p id="dialog-status" class="dialog-status"></p>
-
             <dl class="summary-list">
                 <div>
-                    <dt>학습자 이름</dt>
-                    <dd id="dialog-nickname"></dd>
+                    <dt>학습 과목</dt>
+                    <dd id="dialog-subject"></dd>
                 </div>
                 <div>
-                    <dt>훈련 난이도</dt>
-                    <dd id="dialog-difficulty"></dd>
+                    <dt>세부 학습 목표</dt>
+                    <dd id="dialog-goals"></dd>
                 </div>
                 <div>
-                    <dt>훈련 시간</dt>
+                    <dt>학습 시간</dt>
                     <dd id="dialog-time"></dd>
                 </div>
             </dl>
@@ -420,8 +389,54 @@
             </button>
         </dialog>
 
-    </main>
+        <!-- 학습 타이머 -->
+        <section id="timer" class="section container" aria-labelledby="timer-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">STUDY TIMER</p>
+                    <h2 id="timer-title">학습 타이머</h2>
+                </div>
+                <p>원하는 시간을 설정하고 학습에 집중해 보세요.</p>
+            </div>
 
+            <div class="timer-card">
+                <fieldset class="timer-options">
+                    <legend>학습 시간 선택</legend>
+                    <div class="inline-options">
+                        <label>
+                            <input type="radio" name="timer-time" value="10">10분
+                        </label>
+                        <label>
+                            <input type="radio" name="timer-time" value="20" checked>20분
+                        </label>
+                        <label>
+                            <input type="radio" name="timer-time" value="30">30분
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div id="timer-display" class="timer-display"
+                    role="timer" aria-label="남은 학습 시간">
+                    20:00
+                </div>
+
+                <div class="timer-actions">
+                    <button id="timer-start" class="button button-primary" type="button">
+                        시작하기
+                    </button>
+                    <button id="timer-pause" class="button button-secondary" type="button" disabled>
+                        일시 정지
+                    </button>
+                    <button id="timer-reset" class="button button-secondary" type="button">
+                        초기화
+                    </button>
+                </div>
+
+                <p id="timer-status" class="timer-status" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+    </main>
     <footer>
         <small>© 2026 MemoryUp. All rights reserved.</small>
     </footer>
