@@ -899,7 +899,7 @@ document.querySelector("#delete-confirm").addEventListener("click", () => {
     const previousPlans = [...plans];
 
     plans = plans.filter((item) => item.id !== plan.id);
-    
+
     if (!savePlans()) {
         plans = previousPlans;
         deleteDialog.close();

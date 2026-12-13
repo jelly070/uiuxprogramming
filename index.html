@@ -17,7 +17,7 @@
     <header class="site-header">
     <div class="container header-inner">
         <a class="brand" href="#top" aria-label="Memory Up 맨 위로">
-            <span>Memory Up | 암기 학습 지원 서비스</span>
+            <span>Memory Up<span class="brand-line"> | </span><br>암기 학습 지원 서비스</span>
         </a>
         <a class="sidebar-cta" href="#planner">
             <span aria-hidden="true">+</span> 새 계획 만들기
@@ -78,6 +78,7 @@
                     aria-selected = "true" 
                     aria-controls = "feature-practice"
                     data-target = "#feature-practice">
+                    <span class="tab-icon" aria-hidden="true">✎</span>
                     학습 계획 세우기
                 </button>     
 
@@ -89,6 +90,7 @@
                     aria-selected = "false" 
                     aria-controls = "feature-test"
                     data-target = "#feature-test">
+                    <span class="tab-icon" aria-hidden="true">✓</span>
                     체크리스트
                 </button>
 
@@ -100,6 +102,7 @@
                     aria-selected = "false" 
                     aria-controls = "feature-results"
                     data-target = "#feature-results">
+                    <span class="tab-icon" aria-hidden="true">◷</span>
                     학습 타이머
                 </button>
             </div>
@@ -171,7 +174,7 @@
                     <div class="flow-step" data-step="1">
                         <p class="step-kicker">STEP 01 / 학습 정보</p>
                         <h3>어떤 내용을 학습할까요?</h3>
-                        <p class="step-description">암기하고 싶은 내용의 학습 제목을 적어 주세요.</p>
+                        <p class="step-description">암기하고 싶은 내용의 학습 제목을 적어주세요.</p>
                         <div class="field" id="title-field">
                             <label for="training-title">학습 제목 <span class="required">필수</span></label>
                             <input
@@ -455,9 +458,9 @@
                     </div>
                 </fieldset>
 
-                <div id="timer-display" class="timer-display"
-                    role="timer" aria-label="남은 학습 시간">
-                    20:00
+                <div class="timer-box">
+                    <p class="eyebrow">FOCUS TIME</p>
+                    <div id="timer-display" class="timer-display" role="timer" aria-label="남은 학습 시간">20:00</div>
                 </div>
 
                 <div class="timer-actions">

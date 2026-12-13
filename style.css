@@ -8,7 +8,6 @@
     --green: #308358;
     --green-hover: #305E46;
     --light-green: #daf7e0;
-    --light-mint: #A4C3AC;
     --dark-green: #193D2B;
     --mint: #A8D8B8;
     --danger: #DC2626;
@@ -92,6 +91,8 @@ nav a{
     white-space: normal;
 }
 
+.brand .brand-line { display: inline; }
+.brand br { display: none; }
 .sidebar-cta {display: none;}
 
 .main-nav { margin-left: auto; }
@@ -155,12 +156,40 @@ nav a{
     background: var(--surface);
 }
 
+
+
+/* 제목 디자인 */
 .hero {
     margin-top: 32px;
     overflow: hidden;
     border-radius: 24px;
     background: var(--dark-green);
     box-shadow: var(--shadow);
+    position: relative;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(168, 216, 184, .07);
+    pointer-events: none;
+}
+
+.hero::before {
+    width: 220px;
+    height: 220px;
+    top: -85px;
+    right: -65px;
+    box-shadow: 0 0 0 50px rgba(168, 216, 184, .05);
+}
+
+.hero::after {
+    width: 230px;
+    height: 230px;
+    bottom: -130px;
+    left: -70px;
 }
 
 .hero-copy {
@@ -170,6 +199,28 @@ nav a{
     justify-content: center;
     text-align: center;
     padding: clamp(32px, 5vw, 66px);
+    position: relative;
+}
+
+/* 제목 디자인 장식 */
+.hero-copy::before,
+.hero-copy::after {
+    content: "⟡";
+    position: absolute;
+    color: rgba(168, 216, 184, .45);
+    font-size: 60px;
+    font-weight: 50;
+    pointer-events: none;
+}
+
+.hero-copy::before {
+    top: 17%;
+    left: 13%;
+}
+
+.hero-copy::after {
+    bottom: 17%;
+    right: 13%;
 }
 
 .hero .eyebrow { color: var(--mint); }
@@ -279,10 +330,17 @@ button:active{ transform : translateY(1px); }
     margin-bottom : 12px;
 }
 
-.tab{
-    color : var(--green);
-    background-color : var(--surface);
-    border : 1px solid var(--line);
+.tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--green);
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    flex: 1;
+    justify-content: center;
+    font-weight: 700;
 }
 
 .tab:hover{
@@ -817,11 +875,7 @@ button:disabled {
 }
 
 .main-nav a[aria-current="page"],
-.filter-button[aria-pressed="true"]{
-    font-weight: 800;
-    text-decoration: underline;
-    text-underline-offset: 6px;
-}
+.filter-button[aria-pressed="true"]{ font-weight: 800; }
 
 .archive-status {
     margin: 0 0 18px;
@@ -1012,6 +1066,7 @@ body.dark .is-cancelled .plan-state {
     min-height: 48px;
     padding: 7px 13px;
     font-size: 13px;
+    border: 1px solid var(--line);
 }
 
 /* 학습 계획 삭제 버튼 */
@@ -1125,6 +1180,25 @@ body.dark .is-cancelled .plan-state {
 
 .timer-options .inline-options { justify-content: center; }
 
+.timer-box {
+    width: 240px;
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: 20px;
+    background-color: var(--green);
+}
+
+.timer-box .eyebrow {
+    color: #fff;
+    margin: 0 0 8px;
+}
+
+.timer-box .timer-display {
+    color: #fff;
+    margin: 0;
+}
+
 .timer-display {
     margin: 30px 0;
     color: var(--green);
@@ -1161,7 +1235,6 @@ body.dark {
     --green: #72AD88;
     --green-hover: #609674;
     --light-green: #294332;
-    --light-mint: #789C83;
     --dark-green: #10261B;
     --mint: #A8D8B8;
     --danger: #DC2626;
@@ -1199,6 +1272,11 @@ body.dark .tab { color: var(--ink); }
 body.dark .tab.is-active {
     border-color: var(--green);
     color: var(--green);
+}
+
+body.dark .tab:hover {
+    background-color: var(--surface-soft);
+    color: var(--ink);
 }
 
 body.dark input[type="text"] {
@@ -1256,9 +1334,7 @@ body.dark .button-text {
 }
 
 body.dark .button-delete,
-body.dark .button-delete:hover {
-    color: var(--danger);
-}
+body.dark .button-delete:hover { color: var(--danger); }
 
 body.dark .theme-button,
 body.dark .icon-button {
@@ -1270,9 +1346,10 @@ body.dark .icon-button {
 body.dark .field-help,
 body.dark .step-description,
 body.dark .plan-meta,
-body.dark .dialog-status {
-    color: var(--muted);
-}
+body.dark .dialog-status { color: var(--muted); }
+body.dark .timer-box { background-color: var(--surface-soft); }
+
+body.dark .sidebar-cta { color: #0b1712; }
 
 /* 반응형 */
 @media(min-width: 901px){
@@ -1290,10 +1367,10 @@ body.dark .dialog-status {
         padding: 20px 18px 20px;
     }
     main, footer {
-    width: calc(100% - 250px);
-    max-width: none;
-    margin-left: 250px;
-    margin-right: 0;
+        width: calc(100% - 250px);
+        max-width: none;
+        margin-left: 250px;
+        margin-right: 0;
     }
     .sidebar-cta{
         display: flex;
@@ -1302,9 +1379,10 @@ body.dark .dialog-status {
         min-height: 48px;
         margin: 28px 0 22px;
         padding: 22px;
+        gap: 4px;
         border-radius: 10px;
-        background-color: var(--light-mint);
-        color: var(--dark-green);
+        background-color: var(--green);
+        color: #fff;
         text-decoration: none;
         font-weight: 800;
     }
@@ -1333,6 +1411,8 @@ body.dark .dialog-status {
         box-shadow: inset 3px 0 0 var(--mint);
     }
     .brand span{ color: #fff; }
+    .brand .brand-line { display: none; }
+    .brand br { display: block; }
 }
 
 @media(max-width: 900px){ .draft-notice{ flex-wrap: wrap; }}
@@ -1373,7 +1453,12 @@ body.dark .dialog-status {
         flex-direction : column;
         align-items : stretch;
     }
-    .tab{ text-align : left; }
+    .tab {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
 }
 
 @media(max-width: 700px){ .plan-list{ grid-template-columns: 1fr; }}
@@ -1396,8 +1481,9 @@ body.dark .dialog-status {
         width: 100%;
         margin-left: 0;
     }
-    .site-header .main-nav.is-open{
+    .site-header .main-nav.is-open {
         display: block;
+        border-top: 1px solid var(--line);
     }
     .main-nav ul{
         display: grid;
@@ -1455,14 +1541,33 @@ body.dark .dialog-status {
     .summary-list dd { max-width: 62%; }
     .timer-card{ padding: 28px 20px; }
     .timer-actions{ flex-direction: column; }
+
+    /* 모바일 화면에서 장식 숨기기 */
+    .hero::before,
+    .hero::after,
+    .hero-copy::before,
+    .hero-copy::after { display: none; }
 }
 
 @media(min-width: 601px) and (max-width: 900px){
-    .header-inner{
+    .header-inner {
         flex-wrap: wrap;
+        padding-top: 20px;
+        padding-bottom: 20px;
     }
-    .menu-toggle{
+    .menu-toggle {
         display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .menu-toggle,
+    .theme-button {
+        min-height: 44px;
+        padding: 7px 14px;
+        font-size: 14px;
+        font-weight: 700;
+        border-radius: 11px;
+        text-align: center;
     }
     .site-header .main-nav{
         display: none;
@@ -1470,14 +1575,22 @@ body.dark .dialog-status {
         width: 100%;
         margin-left: 0;
     }
-    .site-header .main-nav.is-open{
+    .site-header .main-nav.is-open {
         display: block;
+        border-top: 1px solid var(--line);
     }
     .main-nav ul{
         display:grid;
         grid-template-columns: 1fr;
         gap: 8px;
         padding-top: 10px;
+    }
+    .main-nav a {
+        display: block;
+        min-height: 44px;
+        padding: 10px 12px;
+        border-radius: 9px;
+        font-size: 14px;
     }
 }
 
