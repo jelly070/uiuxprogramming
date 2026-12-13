@@ -340,3 +340,9 @@
 ### 테스트 화면
 [PC 화면 - 라이트 모드](assets\images\last_test\last_test1.png) <br>
 [PC 화면 - 다크 모드](\assets\images\last_test\last_test2.png)
+
+### 수정 전후 화면 비교 - 수정 전 (14주차) | 수정 후 (기말)
+메인 화면 : [수정 전](\assets\images\comparison\week14_1.png) | [수정 후](\assets\images\comparison\final_1.png) <br>
+학습 계획 만들기 : [수정 전](\assets\images\comparison\week14_2.png) | [수정 후](\assets\images\comparison\final_2.png) <br>
+내 학습 계획 : [수정 전](\assets\images\comparison\week14_3.png) | [수정 후](\assets\images\comparison\final_3.png) <br>
+삭제 및 추가 기능 : [수정 전](\assets\images\comparison\week14_4.png) | [수정 후](\assets\images\comparison\final_4.png)
